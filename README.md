@@ -16,6 +16,100 @@ A modern Flutter recipe discovery and meal-planning app with a **Book of Recipes
 - **Calorie Calculator**: Select recipes and adjust servings to calculate total meal calories.
 - **Activity History**: Track login history, recently viewed recipes, and newly added recipes.
 - **Weekly Meal & To-Do**: Plan weekly meals (`Monday`–`Sunday`) with portion counts and completion checkboxes.
+# RecipeRadar 🍳
+
+A Flutter recipe finder that searches **real recipes** from the free [TheMealDB](https://www.themealdb.com/api.php) API and lets you save favourites.
+
+Built by **Somu Maity** as part of the **SkillMe Flutter Internship Program** (Week 3 of 4).
+
+---
+
+## 📱 Screenshots
+
+### Real recipes from the API
+![Home](Screenshots/home.png)
+
+### Search results
+![Search](Screenshots/search.png)
+
+### Loading, empty and error states
+![No results](Screenshots/empty_state.png)
+![Error with Retry](Screenshots/error_retry.png)
+
+### Recipe detail from API data
+![Detail](Screenshots/detail.png)
+
+### Favourites
+![Favourites](Screenshots/favourites.png)
+
+---
+
+## 🎥 Demo
+[Watch the Week 3 demo video](ADD-YOUR-VIDEO-LINK-HERE)
+
+---
+
+## ✨ Features
+
+**Week 1** - recipe grid, reusable card, detail screen, Dart model
+**Week 2** - navigation, live search, favourites tab, bottom navigation
+
+**Week 3 - Real recipes from a public API**
+- Recipes load from TheMealDB with the `http` package
+- JSON is parsed into Dart objects with `Recipe.fromJson`
+- Ingredients and measures are built from `strIngredient1..20` / `strMeasure1..20`
+- Search runs when you press the search button or Enter (not on every keystroke)
+- `FutureBuilder` shows a loading spinner, the results, an empty state or an error
+- Error state with a **Retry** button (no internet, timeout, bad status code)
+- Handles the API's `{"meals": null}` response when nothing matches
+- Random recipe button (stretch goal)
+- The hardcoded sample recipes were removed
+
+## 🌐 API used
+
+[TheMealDB](https://www.themealdb.com/api.php) (free test key `1`)
+
+| Purpose | Endpoint |
+|---------|----------|
+| Search | `https://www.themealdb.com/api/json/v1/1/search.php?s=chicken` |
+| Random | `https://www.themealdb.com/api/json/v1/1/random.php` |
+
+## 📁 Project Structure
+```
+lib/
+├── main.dart
+├── Models/recipe.dart              (fromJson added)
+├── Services/recipe_api.dart        NEW - HTTP requests and error handling
+├── Screens/
+│   ├── main_screen.dart
+│   ├── home_screen.dart            (FutureBuilder, search on submit, retry)
+│   ├── recipe_detail_screen.dart
+│   └── favourites_screen.dart
+└── Widgets/
+    ├── recipe_card.dart
+    ├── recipe_grid.dart
+    └── state_views.dart            NEW - empty / error message view
+```
+
+## 🛠 Tech Stack
+Flutter · Dart · `http` · Material 3
+
+## 🚀 Run it
+```bash
+git clone https://github.com/Somu2005-maity/RecipeRadar.git
+cd RecipeRadar
+flutter pub get
+flutter run -d chrome
+```
+
+## 🔜 Coming next
+- Week 4: Provider, saved favourites and release
+
+## 🙏 Credits
+Recipe data and images from [TheMealDB](https://www.themealdb.com/) · Built during the [SkillMe](https://www.skill-meintern.in) Flutter internship
+
+## 👤 Author
+**Somu Maity** - [GitHub](https://github.com/Somu2005-maity)
 
 ---
 

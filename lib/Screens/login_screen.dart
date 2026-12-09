@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 import '../Data/app_state.dart';
 import 'main_screen.dart';
@@ -21,7 +22,10 @@ class _LoginScreenState extends State<LoginScreen>
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
+  final _otpController = TextEditingController();
   bool _obscurePassword = true;
+  bool _awaitingOtp = false;
+  String _generatedOtp = '';
   late final AnimationController _animController;
   late final Animation<double> _fadeIn;
   late final Animation<Offset> _slideUp;
@@ -45,6 +49,7 @@ class _LoginScreenState extends State<LoginScreen>
     _animController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
+    _otpController.dispose();
     super.dispose();
   }
 
@@ -64,9 +69,34 @@ class _LoginScreenState extends State<LoginScreen>
     );
   }
 
+  void _sendOtp() {
+    final code = (100000 + math.Random().nextInt(900000)).toString();
+    setState(() {
+      _generatedOtp = code;
+      _awaitingOtp = true;
+      _otpController.clear();
+    });
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('Your verification OTP is: $code'),
+        duration: const Duration(seconds: 6),
+      ),
+    );
+  }
+
   void _submit() {
+    if (_awaitingOtp) {
+      if (_otpController.text.trim() == _generatedOtp) {
+        _enterApp(userEmail: _emailController.text.trim());
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Invalid OTP. Please try again.')),
+        );
+      }
+      return;
+    }
     if (_formKey.currentState?.validate() ?? false) {
-      _enterApp(userEmail: _emailController.text.trim());
+      _sendOtp();
     }
   }
 
@@ -142,59 +172,91 @@ class _LoginScreenState extends State<LoginScreen>
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
-                              TextFormField(
-                                controller: _emailController,
-                                keyboardType: TextInputType.emailAddress,
-                                decoration: InputDecoration(
-                                  labelText: 'Email',
-                                  hintText: 'chef@reciperadar.com',
-                                  prefixIcon:
-                                      const Icon(Icons.email_outlined),
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(14),
-                                  ),
-                                ),
-                                validator: (v) {
-                                  if (v == null || v.trim().isEmpty) {
-                                    return 'Please enter your email';
-                                  }
-                                  if (!v.contains('@')) {
-                                    return 'Enter a valid email address';
-                                  }
-                                  return null;
-                                },
-                              ),
-                              const SizedBox(height: 16),
-                              TextFormField(
-                                controller: _passwordController,
-                                obscureText: _obscurePassword,
-                                decoration: InputDecoration(
-                                  labelText: 'Password',
-                                  prefixIcon:
-                                      const Icon(Icons.lock_outline_rounded),
-                                  suffixIcon: IconButton(
-                                    icon: Icon(
-                                      _obscurePassword
-                                          ? Icons.visibility_outlined
-                                          : Icons.visibility_off_outlined,
+                              if (!_awaitingOtp) ...[
+                                TextFormField(
+                                  controller: _emailController,
+                                  keyboardType: TextInputType.emailAddress,
+                                  decoration: InputDecoration(
+                                    labelText: 'Email',
+                                    hintText: 'chef@reciperadar.com',
+                                    prefixIcon:
+                                        const Icon(Icons.email_outlined),
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(14),
                                     ),
-                                    onPressed: () => setState(() =>
-                                        _obscurePassword = !_obscurePassword),
                                   ),
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(14),
+                                  validator: (v) {
+                                    if (v == null || v.trim().isEmpty) {
+                                      return 'Please enter your email';
+                                    }
+                                    if (!v.contains('@')) {
+                                      return 'Enter a valid email address';
+                                    }
+                                    return null;
+                                  },
+                                ),
+                                const SizedBox(height: 16),
+                                TextFormField(
+                                  controller: _passwordController,
+                                  obscureText: _obscurePassword,
+                                  decoration: InputDecoration(
+                                    labelText: 'Password',
+                                    prefixIcon:
+                                        const Icon(Icons.lock_outline_rounded),
+                                    suffixIcon: IconButton(
+                                      icon: Icon(
+                                        _obscurePassword
+                                            ? Icons.visibility_outlined
+                                            : Icons.visibility_off_outlined,
+                                      ),
+                                      onPressed: () => setState(() =>
+                                          _obscurePassword =
+                                              !_obscurePassword),
+                                    ),
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(14),
+                                    ),
+                                  ),
+                                  validator: (v) {
+                                    if (v == null || v.isEmpty) {
+                                      return 'Please enter your password';
+                                    }
+                                    if (v.length < 4) {
+                                      return 'Password must be at least 4 characters';
+                                    }
+                                    return null;
+                                  },
+                                ),
+                              ] else ...[
+                                Text(
+                                  'Enter the 6-digit OTP sent to ${_emailController.text.trim()}',
+                                  style: const TextStyle(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w600,
                                   ),
                                 ),
-                                validator: (v) {
-                                  if (v == null || v.isEmpty) {
-                                    return 'Please enter your password';
-                                  }
-                                  if (v.length < 4) {
-                                    return 'Password must be at least 4 characters';
-                                  }
-                                  return null;
-                                },
-                              ),
+                                const SizedBox(height: 12),
+                                TextFormField(
+                                  controller: _otpController,
+                                  keyboardType: TextInputType.number,
+                                  maxLength: 6,
+                                  decoration: InputDecoration(
+                                    labelText: '6-Digit OTP',
+                                    prefixIcon:
+                                        const Icon(Icons.security_rounded),
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(14),
+                                    ),
+                                  ),
+                                ),
+                                Align(
+                                  alignment: Alignment.centerRight,
+                                  child: TextButton(
+                                    onPressed: _sendOtp,
+                                    child: const Text('Resend OTP'),
+                                  ),
+                                ),
+                              ],
                               const SizedBox(height: 22),
                               FilledButton(
                                 onPressed: _submit,
@@ -205,9 +267,9 @@ class _LoginScreenState extends State<LoginScreen>
                                     borderRadius: BorderRadius.circular(14),
                                   ),
                                 ),
-                                child: const Text(
-                                  'Sign In',
-                                  style: TextStyle(
+                                child: Text(
+                                  _awaitingOtp ? 'Verify & Sign In' : 'Sign In',
+                                  style: const TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w700,
                                   ),

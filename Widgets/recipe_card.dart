@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_application_1/Models/recipe.dart';
+import '../Models/recipe.dart';
 
 class RecipeCard extends StatelessWidget {
   final Recipe recipe;
@@ -38,7 +38,7 @@ class RecipeCard extends StatelessWidget {
                         progress == null
                             ? child
                             : const Center(child: CircularProgressIndicator()),
-                    errorBuilder: (_, _, _) => const Center(
+                    errorBuilder: (_, __, ___) => const Center(
                       child: Icon(Icons.broken_image, size: 40),
                     ),
                   ),

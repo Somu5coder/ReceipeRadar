@@ -2,8 +2,11 @@ import 'package:material_ui/material_ui.dart';
 import '../Data/app_state.dart';
 import '../Models/recipe.dart';
 import 'calorie_calculator_screen.dart';
+import 'feedback_screen.dart';
+import 'food_tracker_screen.dart';
 import 'history_screen.dart';
 import 'login_screen.dart';
+import 'security_screen.dart';
 import 'weekly_meal_todo_screen.dart';
 
 class MoreScreen extends StatelessWidget {
@@ -200,6 +203,72 @@ class MoreScreen extends StatelessWidget {
                       context,
                       MaterialPageRoute(
                         builder: (_) => const CalorieCalculatorScreen(),
+                      ),
+                    ),
+                  ),
+                  Divider(height: 1, color: borderColor),
+                  ListTile(
+                    leading: Icon(
+                      Icons.fastfood_rounded,
+                      color: colorScheme.primary,
+                    ),
+                    title: const Text(
+                      'Everyday Food Tracker',
+                      style: TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                    subtitle: Text(
+                      'Log daily meals & track calories',
+                      style: TextStyle(fontSize: 12, color: subtitleColor),
+                    ),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const FoodTrackerScreen(),
+                      ),
+                    ),
+                  ),
+                  Divider(height: 1, color: borderColor),
+                  ListTile(
+                    leading: Icon(
+                      Icons.security_rounded,
+                      color: colorScheme.primary,
+                    ),
+                    title: const Text(
+                      'Security & Privacy',
+                      style: TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                    subtitle: Text(
+                      'OTP verification & App PIN lock',
+                      style: TextStyle(fontSize: 12, color: subtitleColor),
+                    ),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const SecurityScreen(),
+                      ),
+                    ),
+                  ),
+                  Divider(height: 1, color: borderColor),
+                  ListTile(
+                    leading: Icon(
+                      Icons.feedback_outlined,
+                      color: colorScheme.primary,
+                    ),
+                    title: const Text(
+                      'Feedback',
+                      style: TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                    subtitle: Text(
+                      'Rate the app & share suggestions',
+                      style: TextStyle(fontSize: 12, color: subtitleColor),
+                    ),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const FeedbackScreen(),
                       ),
                     ),
                   ),
