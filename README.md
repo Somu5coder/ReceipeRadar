@@ -115,15 +115,13 @@ Recipe data and images from [TheMealDB](https://www.themealdb.com/) · Built dur
 
 ## 📸 Screenshots
 
-> Add your app screenshots inside a `screenshots/` folder and update the paths below:
+| Book Cover | Discover (Dark Mode) |
+| :---: | :---: |
+| ![Book Cover](screenshots/book_cover.png) | ![Discover](screenshots/discover.png) |
 
-| Book Cover | Discover (Dark Mode) | Recipe Detail |
-| :---: | :---: | :---: |
-| ![Book Cover](screenshots/book_cover.png) | ![Discover](screenshots/discover.png) | ![Detail](screenshots/detail.png) |
-
-| Calorie Calculator | Weekly Meal & To-Do | More Menu |
-| :---: | :---: | :---: |
-| ![Calorie Calculator](screenshots/calories.png) | ![Weekly Todo](screenshots/weekly_todo.png) | ![More](screenshots/more.png) |
+| Recipe Details | More Menu |
+| :---: | :---: |
+| ![Recipe Details](screenshots/detail.png) | ![More Menu](screenshots/more.png) |
 
 ---
 
